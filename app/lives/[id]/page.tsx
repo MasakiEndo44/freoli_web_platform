@@ -213,7 +213,7 @@ export default function LiveDetailPage({
                   {ticketLabel(live)}
                 </div>
                 {live.ticketNote ? (
-                  <div className="mt-1 font-jp text-xs text-zinc-400">
+                  <div className="mt-1 font-jp text-sm leading-relaxed text-zinc-300">
                     {live.ticketNote}
                   </div>
                 ) : null}
