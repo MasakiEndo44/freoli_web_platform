@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { lives, type LiveEvent } from "@/data/lives";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
+import { FlyerImage } from "@/components/ui/FlyerImage";
 
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const;
 
@@ -108,7 +109,7 @@ function LiveMediaGallery({
     <section className={`min-w-0 max-w-full ${className}`.trim()}>
       <div className="grid min-w-0 max-w-full gap-5 lg:grid-cols-2">
         {live.flyerImagePath ? (
-          <LiveImage
+          <FlyerImage
             src={live.flyerImagePath}
             alt={live.flyerAlt ?? `${live.title ?? live.venue} フライヤー`}
             width={1110}
@@ -213,7 +214,7 @@ export default function LiveDetailPage({
                   {ticketLabel(live)}
                 </div>
                 {live.ticketNote ? (
-                  <div className="mt-1 font-jp text-xs text-zinc-400">
+                  <div className="mt-1 font-jp text-sm leading-relaxed text-zinc-300">
                     {live.ticketNote}
                   </div>
                 ) : null}
